@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+node_modules/
+.env
+generate_icons.py
+generate-icons.js
+generate-icons.html
+index2.html

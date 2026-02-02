@@ -1,0 +1,18 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" fill="#667eea"/>
+  <circle cx="256" cy="256" r="200" fill="white"/>
+  <circle cx="256" cy="256" r="190" fill="none" stroke="#667eea" stroke-width="8"/>
+
+  <!-- Hour markers -->
+  <line x1="256" y1="76" x2="256" y2="96" stroke="#667eea" stroke-width="6" stroke-linecap="round"/>
+  <line x1="436" y1="256" x2="416" y2="256" stroke="#667eea" stroke-width="6" stroke-linecap="round"/>
+  <line x1="256" y1="436" x2="256" y2="416" stroke="#667eea" stroke-width="6" stroke-linecap="round"/>
+  <line x1="76" y1="256" x2="96" y2="256" stroke="#667eea" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Clock hands pointing to 10:10 -->
+  <line x1="256" y1="256" x2="206" y2="156" stroke="#667eea" stroke-width="12" stroke-linecap="round"/>
+  <line x1="256" y1="256" x2="336" y2="196" stroke="#764ba2" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Center dot -->
+  <circle cx="256" cy="256" r="12" fill="#333"/>
+</svg>

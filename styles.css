@@ -1,0 +1,369 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #667eea;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #333;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.current-time {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.current-time p {
+    color: #666;
+    font-size: 1em;
+    margin-bottom: 10px;
+}
+
+.time-display {
+    font-size: 3em;
+    font-weight: bold;
+    color: #333;
+    font-variant-numeric: tabular-nums;
+}
+
+.input-section {
+    margin-bottom: 30px;
+}
+
+.toggle-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 15px 20px;
+    font-size: 1.1em;
+    border: 2px solid #667eea;
+    background: white;
+    color: #667eea;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.toggle-btn.active {
+    background: #667eea;
+    color: white;
+}
+
+.toggle-btn:active {
+    transform: scale(0.98);
+}
+
+/* Analog Clock Styles */
+.clock-container {
+    text-align: center;
+}
+
+.clock {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.clock-face {
+    fill: #f8f9fa;
+    stroke: #667eea;
+    stroke-width: 4;
+}
+
+.hour-markers line {
+    stroke: #333;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.hour-markers line.minute-marker {
+    stroke: #999;
+    stroke-width: 1;
+    stroke-linecap: round;
+}
+
+.hour-markers text {
+    fill: #333;
+    font-size: 24px;
+    font-weight: bold;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+.hand {
+    stroke-linecap: round;
+}
+
+.hour-hand {
+    stroke: #667eea;
+    stroke-width: 8;
+}
+
+.minute-hand {
+    stroke: #764ba2;
+    stroke-width: 6;
+}
+
+.center-dot {
+    fill: #333;
+}
+
+.instruction {
+    margin-top: 15px;
+    color: #666;
+    font-size: 1.1em;
+}
+
+.ampm-toggle {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.ampm-btn {
+    flex: 1;
+    max-width: 120px;
+    padding: 15px 30px;
+    font-size: 1.3em;
+    font-weight: bold;
+    border: 3px solid #667eea;
+    background: white;
+    color: #667eea;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.ampm-btn.active {
+    background: #667eea;
+    color: white;
+    transform: scale(1.05);
+}
+
+.ampm-btn:active {
+    transform: scale(0.95);
+}
+
+/* Digital Spinners Styles */
+.spinners-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.spinner-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.spinner-label {
+    font-size: 1em;
+    color: #666;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.spinner {
+    width: 80px;
+    height: 200px;
+    background: white;
+    border: 3px solid #667eea;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.spinner::before,
+.spinner::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 60px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.spinner::before {
+    top: 0;
+    background: linear-gradient(to bottom, white, transparent);
+}
+
+.spinner::after {
+    bottom: 0;
+    background: linear-gradient(to top, white, transparent);
+}
+
+.spinner-items {
+    position: relative;
+    transition: transform 0.3s ease-out;
+}
+
+.spinner-item {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+}
+
+.spinner-item.selected {
+    color: #667eea;
+    transform: scale(1.1);
+}
+
+.spinner-separator {
+    font-size: 3em;
+    font-weight: bold;
+    color: #333;
+    padding-top: 90px;
+}
+
+.selected-time {
+    text-align: center;
+    background: #e8f4f8;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.selected-time p {
+    color: #666;
+    font-size: 1em;
+    margin-bottom: 10px;
+}
+
+/* Result Section */
+.result-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 30px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+}
+
+.result-section h2 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.countdown-display {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.countdown-number {
+    font-size: 4em;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+    font-size: 1.5em;
+    opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    .time-display {
+        font-size: 2.5em;
+    }
+
+    .countdown-number {
+        font-size: 3em;
+    }
+
+    .countdown-label {
+        font-size: 1.2em;
+    }
+
+    .spinner {
+        width: 70px;
+        height: 180px;
+    }
+
+    .spinner-item {
+        height: 50px;
+        font-size: 1.8em;
+    }
+
+    .spinner-separator {
+        font-size: 2.5em;
+        padding-top: 75px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .hand,
+    .spinner-items,
+    .toggle-btn,
+    .spinner-item {
+        transition: none;
+    }
+}
